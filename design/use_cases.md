@@ -22,30 +22,28 @@
 *   **Domain Knowledge:** [What specific operational skills or domain-specific knowledge they possess]
 
 
-Use case: 
-Researchers: Priority on understanding model and results to aid research and development of similar tools.
+# Use case: Researchers looking to understand how the model processes data into visual aids (Lucy Draft)
 
-Lucy Draft:
-access timeseries of water quality parameters
-- parameters include N, P, DO, temp, bacteria, dominant algea, dominant plankton
+### Who is the User?
+*   **Persona/Role:** University Graduate Researcher
+*   **Context:** Priority on understanding model and functions to aid research and development of similar tools.
 
-user:
--Jill works at KCDNR
--She wants to pull water quality data to investigate a correlation between water quality in the lake and dominant plankton populations
+###  What Do They Want to Do with the Tool?
+*   **Primary Tasks:** 
+    *   Use model multi-parameter manipulation functions to help design tool for personal research
+    *   Develop understanding of data visualization package under-the-hood workflow 
+*   **Operational Workflows:**
+    *   *Standard Operations:* call help file, function documentation appears in accessible format within the current interface
+    *   *Edge/Exception Operations:* call documentation for a function that does not exist 
 
-Primary Tasks:
-- list in understandable way, which parameters are relevant in the lake
-- identify which parameters are 'non-normal' from 'typical' levels
-- easily access data
+### What Needs and Desires Do They Have for the Tool?
+*   **Functional Needs:** describes all function parameters and how to utilize them, lists all accepted inputs
+*   **Desires / Experience Preferences:** documentation is easily legible by user regardless of domain knowledge, appears within the interface ie. you do not have to exit the tool to access documentation, lists inputs that will result in error message
 
-Operational Workflows:
-- computer: load package
-- user: select dataset for observation
-- computer: extract relevant parameters
-- user: download data
+### What is Their Skill Level?
+*   **Technical Proficiency:** High / Expert
+*   **Domain Knowledge:** High level understanding of documentation and how to read code. General knowledge of matplotlib and python 
 
-Implied:
-- datasets are preloaded and ready to be accessed by package
 
 # use case: historical time series analyzer (katie draft)
 ### user:
