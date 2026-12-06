@@ -11,7 +11,7 @@ def some_smoke_test(arg1: int):
 ...
 ```
 
-Possible Test:
+Possible Test: the tests written by Lucy are located in test_data_upload.py
 
 Edge Test:
 -confirms proper data type required to run code 
@@ -26,8 +26,8 @@ One - Shot Test:
 	fail: plot with no data is generated
 
 Smoke Test:
-- check if function and selected data set produce data visualization figure
-	fail: function errors and no graph is produced 
+- check if data set was loaded in as pandas df
+	fail: data set was loaded in as any other format
 
 Pattern Test:
 - confirms selected time frame input (x parameter) has an associated output (y parameter) for graphical visualization
