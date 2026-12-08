@@ -1,6 +1,6 @@
 """
 Tests for function that calculates average species 
-composition over a desired time range
+compositions over a desired time range
 """
 import pytest
 import numpy as np
@@ -14,7 +14,7 @@ def test_smoke():
     category: smoke test
     justification: making sure the function runs 
     - when it is called with no inputs it will output the average species 
-    composition over the entire time range of the dataset
+    compositions over the entire time range of the dataset
     """
     avg_composition()
     return 
@@ -49,6 +49,18 @@ def test_pattern():
     author: ipentony
     reviewer: 
     category: pattern test
-    justification:
+    justification: the basic calculation that the avg_composition function is completing 
+    is to calculate the mean of a set of values. this pattern test checks that calculation
+    for a suite of vectors of increasing size, but all comprised of equally spaced entries
+    between 0 and 1, so the known mean of each of them is 0.5
     """
+    def test(count):
+         vec = np.linspace(0,1,count)
+         assert np.isclose(avg_composition(vec),0.5)
+         return
+
+    # run the test for a large number of iterations
+    for count in range(10, 1000, 10):
+         test(count)
     return
+
