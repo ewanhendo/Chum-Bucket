@@ -1,11 +1,11 @@
 #format 
 #```python
 #def some_smoke_test(arg1: int):
-    """
+"""
     author: ianqs
     reviewer: eleftasia
     category: smoke test
-    """
+"""
 #    return arg1 + 1
 #...
 #```
@@ -46,8 +46,10 @@ def convert_missings_to_nans(dataframe):
     category: one-shot test
     """
     missing = [" ", "", "N/A", "na", "null", "-", "-999", "nan", "NAN"]
-    if dataframe (missing = true)
-    return pytest.raises(ValueError, match= "data input contains invalid missing data values")
+    if dataframe (missing = true):
+        return pytest.raises(ValueError, match= "data input contains invalid missing data values")
+    else:
+        return(dataframe)
 
 
 #pattern test is not applicable to this concept of data upload
