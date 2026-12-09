@@ -10,46 +10,57 @@
 #...
 #```
 
-#Lucy tests for proper data upload to package
+# Lucy tests for data transformation for compatibility with plotting functions
+# this function will take a personal dataset and manipulate it to reflect that of the foundational shad and algal dataset
+# these manipulations will include proper date and time formatting, column mirroring, conversion of NAN values for processing,
+# and conversion of value type for processing
 
 #key imports 
 import pandas as pd
+import numpy as np
 import pytest
 
 #this test confirms that the uploaded data set is a pandas style data frame
-#note: the uploaded data set is denoted as data and output must be a pd.df
-def confirm_dataframe(data):
+#note: the uploaded data set is denoted as data and the function in question is named load_user_data
+def test_load_user_data():
     """
-    objective: confirm that uploaded data set is in acceptable format to be vizualtized with built functions
+    objective: confirm that function returns df from uploaded dataset
     author: lucyhege
-    reviewer:
-    category: smoke test
+    reviewer: ewanhendo
+    category: smoke test 
     """
-    return isinstance(data, pd.DataFrame),
 
-#this test confirms that data frame has the proper data types within it in order to maintain ease and unifromity for data vizualization
-def confirm_data_type(dataframe):
+    return (pd.DataFrame)
+
+#this test confirms that dataset for upload is in the proper file type to be processed using the function load_user_data
+def test_file_type():
     """
-    objective: confirm data type within df is acceptable format for vizualization and that bad types raise error
-    author: Lucy
-    reviewer:
+    objective: confirm data type within df is acceptable format for vizualization and that any other type raises error
+    author: lucyhege
+    reviewer: ewanhendo
     category: edge test
     """
-    return isinstance.d.types(dataframe,(datetime, float64, int))
     
+    with pytest.raises(ValueError, match= "file upload improper format: please upload .csv"):
+        load_user_data("example_data_set.txt")
+    return 
 
-def convert_missings_to_nans(dataframe):
+# this test confirms that the function selected only one data variable to compare against the foundational data set
+def test_data_selection():
     """
-    objective: confirm any missing values commonly denoted as '-', 'M', or '-999' in large historical data sets are converted to nans
-    author: Lucy
-    reviewer:
+    objective: 
+    author: lucyhege
+    reviewer: ewanhendo
     category: one-shot test
     """
-    missing = [" ", "", "N/A", "na", "null", "-", "-999", "nan", "NAN"]
-    if dataframe (missing = true):
-        return pytest.raises(ValueError, match= "data input contains invalid missing data values")
-    else:
-        return(dataframe)
+    expected_columns = ["date", "station_ID", "dissolved_oxygen_mgl"] 
+
+    result = convert_user_data("example_data_set.csv")
+
+    assert isinstance(result, pd.DataFrame)
+    assert result.shape[1] == 3
+    assert list(result.columns) == expected_columns
+    return 
 
 
 #pattern test is not applicable to this concept of data upload
