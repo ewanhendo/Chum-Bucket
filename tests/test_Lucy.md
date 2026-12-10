@@ -28,4 +28,5 @@ Smoke Test:
 	fail: data set could not be loaded
 
 Pattern Test:
-- n/a
+- check that no data was lost in transformation
+    fail: rows of df do not equal rows of input .csv
