@@ -20,8 +20,10 @@ import pandas as pd
 import numpy as np
 import pytest
 
-#this test confirms that the uploaded data set is a pandas style data frame
+from chumbucket import load_user_data
 #note: the uploaded data set is denoted as data and the function in question is named load_user_data
+
+#this test confirms that the uploaded data set is a pandas style data frame
 def test_load_user_data():
     """
     objective: confirm that function returns df from uploaded dataset
@@ -29,6 +31,7 @@ def test_load_user_data():
     reviewer: ewanhendo
     category: smoke test 
     """
+    load_user_data()
 
     return (pd.DataFrame)
 
@@ -48,7 +51,7 @@ def test_file_type():
 # this test confirms that the function selected only one data variable to compare against the foundational data set
 def test_data_selection():
     """
-    objective: 
+    objective: limit selection of added parameters to keep feed to plotting function streamlined
     author: lucyhege
     reviewer: ewanhendo
     category: one-shot test
@@ -62,11 +65,18 @@ def test_data_selection():
     assert list(result.columns) == expected_columns
     return 
 
+#this test confirms that the total number of rows of data from a user data set matches the number of rows in the transformed df
+def test_row_count_preservation():
+    """
+        objective: make sure that data points were preserved during transformation, no data should have been deleted only tranformed into nans
+        author: lucyhege
+        reviewer: ewanhendo
+        category: one-shot test
+        """
+    input_user_data = "example_data_set.csv"
 
-#pattern test is not applicable to this concept of data upload
-#justification: The pattern test looks at the inputs and confirms that the set of outputs is what is expected, in data upload, 
-#we are testing to make sure the inputs are in the proper format to be used within the datavisualization functions that will 
-#be written. We do not yet care about any outputs, nor do we expect each uploaded personal dataset have a trend. In order to 
-#properly statistically analyze the provided data sets, we must assume that these datasets are independent from the
-#foundational dataset we the developer provide. We do not know the input of the uploaded data and hence we cannot apply a 
-#test that assumes a pattern within the output. 
+    rows_input = len(pd.read_csv(input_user_data))
+    output = load_user_data(input_user_data)
+
+    assert len(output) == rows_input
+    return
