@@ -1,0 +1,99 @@
+"""
+Tests for the plotting of plankton popuplation composition function
+"""
+import pytest
+import numpy as np
+import matplotlib as plt
+
+#import plot population composition funtion
+from chumbucket import pop_comp_plot
+
+#Create dummy data set
+test_zoo = pd.DataFrame({
+    "Year": [2000, 2000, 2001, 2001, 2002, 2002],
+    "datetime": [
+        "2000-01-01", "2000-01-01",
+        "2001-01-01", "2001-01-01",
+        "2002-01-01", "2002-01-01"
+    ],
+    "Species": [
+        "Bosmina longirostris",
+        "Daphnia pulex",
+        "Bosmina longirostris",
+        "Daphnia pulex",
+        "Bosmina longirostris",
+        "Daphnia pulex"
+    ],
+    "AvgOfOrgPerL": [10, 20, 15, 25, 20, 30]
+})
+
+#this test to make sure it generate plot
+def test_pop_comp_plot(test_zoo):
+    """
+    author: ewanhendo
+    reviewer: lucyhege
+    category: smoke test
+    """
+    #create plot from dummy data
+    fig, axes, composition = pop_comp_plot(test_zoo, 2000, 2002)
+    assert isinstance(fig, plt.Figure)
+    assert len(ax.collections) > 0
+    plt.close(fig)
+
+#makes sure generated plot makes base dataset 
+def test_correct_year_and_comp(zoo_df):
+    """
+    author: ewanhendo
+    reviewer: lucyhege
+    category: one-shot
+    justification: run the code with dummy data set and check for correct output of years and composition values.
+    """
+    #define what we expect to see as a result
+    expected_years = np.arrange [2000, 2001, 2002] 
+    expected_composition= np.Dataframe ["Bosmina longirostris": [33.3, 37.5, 40.0]
+
+    #run function with dummy data
+    fig, axes, composition = pop_comp_plot(test_zoo, 2000, 2002)
+
+    np.testing.assert_allclose(line.get_xdata(), expected_years)  #check that years are correct
+    assert np.isclose(composition["Bosmina longirostris"], expected_composition) #check that composition is correct
+   
+    plt.close(fig)
+
+def test_start_after_end(test_zoo):
+    """
+    author: ewanhendo
+    reviewer: lucyhege
+    category: edge test
+    justification: Make sure year range is valid. Return error if year_start is after the year_end.
+    """
+     with pytest.raises(
+        ValueError,
+        match="Invalid year range. year_start must be less than year_end",
+    ):
+        pop_comp_plot(test_zoo, 2002, 2000) #run function with earlier end year than start year
+
+def test_outside_data_range(test_zoo):
+    """
+    author: ewanhendo
+    reviewer: lucyhege
+    category: edge test
+    justification: Make sure year range is valid. Return error if year_start or year_end are beyond the range of dataset.
+    """
+     with pytest.raises(
+        ValueError,
+        match="Invalid year range. Requested year range is outside the available data.",
+    ):
+        pop_comp_plot(test_zoo, 1999, 2005) #run function with dates outside of dummy data
+
+def test_calculation_test(zoo_df):
+    """
+    author: ewanhendo
+    reviewer: lucyhege
+    category: pattern
+    justification: make sure the caculation of composition is correct. Using dummy data, we check to makes sure the composition calculation
+    matches what we would expect
+    """
+    fig, ax, composition = pop_comp_function(test_zoo, 2000, 2001)
+         assert np.isclose(composition["Bosmina longirostris"].iloc[0], 33.3) #check that composition value calculated at 2000 is close to expected
+    plt.close(fig)
