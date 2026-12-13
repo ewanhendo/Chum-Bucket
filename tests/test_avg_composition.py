@@ -26,13 +26,13 @@ def test_smoke():
 def dummy_plankton_df() -> pd.DataFrame:
     return pd.DataFrame({
          # random, not based on actual data
-         "year": [1950,1950,1951,1952,1953],
-         "species": ["Bosmina liederi",
+         "Year": [1950,1950,1951,1952,1953],
+         "Species_name": ["Bosmina liederi",
             "Bosmina coregoni",
             "Bosmina coregoni",
             "Bosmina liederi",
             "Bosmina coregoni"],
-        "avgOfOrgPL": [2.187, 1.5, 0.5, 1.0, 2.1],
+        "AvgOfOrgPerL": [2.187, 1.5, 0.5, 1.0, 2.1],
         })
 
 def test_oneshot():
@@ -76,8 +76,8 @@ def test_pattern():
 
     def test(count):
          data = pd.DataFrame({
-              "species": ["Bosmina liederi"]*count,
-              "avgOfOrgPL": np.linspace(0,1,count)
+              "Species_name": ["Bosmina liederi"]*count,
+              "AvgOfOrgPerL": np.linspace(0,1,count)
          })
          assert np.isclose(avg_composition(data),["Bosmina liederi", 0.5])
 
