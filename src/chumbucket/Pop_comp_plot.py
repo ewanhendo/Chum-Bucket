@@ -40,7 +40,7 @@ def pop_comp_plot(
     if year_start >= year_end:
         raise ValueError ("Invalid year range. year_start must be less than year_end")
 
-    if year_start > df["Year"].max() or year_end < df["Year"].min():
+    if year_start < df["Year"].min() or year_end > df["Year"].max():
         raise ValueError("Invalid year range. Requested year range is outside the available data.")
 
     df = df[(df["Year"] >= year_start) & (df["Year"] <= year_end)] # filter by year_start and year_end for range
