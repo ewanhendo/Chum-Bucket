@@ -24,7 +24,7 @@ def pop_comp_plot(
 ) -> tuple[plt.Figure, plt.Axes, pd.DataFrame]:
 
     # first, double check that our zooplankton function has the required 
-    required_zoo = {"Year", "datetime" "Species_name", "AvgOfOrgPerL"}
+    required_zoo = {"Year", "datetime", "Species_name", "AvgOfOrgPerL"}
     missing_zoo = required_zoo - set(zoo_df.columns)
     if missing_zoo:
         raise ValueError(f"zoo_df missing required columns: {sorted(missing_zoo)}")
