@@ -1,11 +1,11 @@
 """
 Tests for function that calculates average species 
-compositions over a desired time range
+densities over a desired time range
 """
 import pytest
 import numpy as np
 import pandas as pd
-from chumbucket.avg_composition import avg_composition 
+from chumbucket.avg_density import avg_density 
 
 # creating a dummy dataset for the tests below
 def dummy_plankton_df() -> pd.DataFrame:
@@ -32,7 +32,7 @@ def test_smoke():
     one column for the average avgOfOrgPL for each species 
     over the entire time range of the dataset
     """
-    df = avg_composition(dummy_plankton_df())
+    df = avg_density(dummy_plankton_df())
     assert isinstance(df, pd.DataFrame)
     assert not df.empty
 
@@ -48,7 +48,7 @@ def test_oneshot():
     1950 and 1951 should return 2.187
     """
 
-    result = avg_composition(dummy_plankton_df(), 1950, 1951, species="Bosmina liederi")
+    result = avg_density(dummy_plankton_df(), 1950, 1951, species="Bosmina liederi")
     np.testing.assert_allclose(result["AvgOfOrgPerL"].iloc[0], 2.187)
      
 
@@ -61,7 +61,7 @@ def test_years_out_of_order():
     inputted years are out of order 
     """
     with pytest.raises(ValueError, match="Invalid time range: years are out of order"):
-            avg_composition(dummy_plankton_df(), 1953, 1950)
+            avg_density(dummy_plankton_df(), 1953, 1950)
      
 
 def test_pattern():
@@ -83,7 +83,7 @@ def test_pattern():
               "AvgOfOrgPerL": np.linspace(0,1,count)
          })
          
-         result = avg_composition(data)
+         result = avg_density(data)
          assert result.loc[0, "Species_name"] == "Bosmina liederi"
          assert np.isclose(result.loc[0, "AvgOfOrgPerL"], 0.5)
 
