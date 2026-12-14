@@ -7,33 +7,34 @@ import numpy as np
 import pandas as pd
 from chumbucket.avg_composition import avg_composition 
 
+# creating a dummy dataset for the tests below
+def dummy_plankton_df() -> pd.DataFrame:
+    return pd.DataFrame({
+         # random, not based on actual data
+         "Year": [1950,1950,1951,1952,1953],
+         "Species_name": ["Bosmina liederi",
+            "Bosmina coregoni",
+            "Bosmina coregoni",
+            "Bosmina liederi",
+            "Bosmina coregoni"],
+        "AvgOfOrgPerL": [2.187, 1.5, 0.5, 1.0, 2.1],
+        })
+
 def test_smoke():
     """
     author: ipentony
     reviewer: katie-hippe
     category: smoke test
     justification: making sure the function runs 
-    - when it is called with no inputs it will output a data frame with two columns:
+    - when it is called with no inputs but the data frame, 
+    it will output a data frame with two columns:
     one column for each species present in the dataset, 
     one column for the average avgOfOrgPL for each species 
     over the entire time range of the dataset
     """
-    df = avg_composition()
+    df = avg_composition(dummy_plankton_df())
     assert isinstance(df, pd.DataFrame)
     assert not df.empty
-
-# creating a dummy dataset for the one-shot test below
-def dummy_plankton_df() -> pd.DataFrame:
-    return pd.DataFrame({
-         # random, not based on actual data
-         "year": [1950,1950,1951,1952,1953],
-         "species": ["Bosmina liederi",
-            "Bosmina coregoni",
-            "Bosmina coregoni",
-            "Bosmina liederi",
-            "Bosmina coregoni"],
-        "avgOfOrgPL": [2.187, 1.5, 0.5, 1.0, 2.1],
-        })
 
 def test_oneshot():
     """
@@ -47,7 +48,8 @@ def test_oneshot():
     1950 and 1951 should return 2.187
     """
 
-    np.testing.assert_allclose(avg_composition(dummy_plankton_df,1950,1951,species = "Bosmina liederi"), 2.187)
+    result = avg_composition(dummy_plankton_df(), 1950, 1951, species="Bosmina liederi")
+    np.testing.assert_allclose(result["AvgOfOrgPerL"].iloc[0], 2.187)
      
 
 def test_years_out_of_order():
@@ -59,7 +61,7 @@ def test_years_out_of_order():
     inputted years are out of order 
     """
     with pytest.raises(ValueError, match="Invalid time range: years are out of order"):
-            avg_composition(2020, 2010)
+            avg_composition(dummy_plankton_df(), 1953, 1950)
      
 
 def test_pattern():
@@ -76,10 +78,14 @@ def test_pattern():
 
     def test(count):
          data = pd.DataFrame({
-              "species": ["Bosmina liederi"]*count,
-              "avgOfOrgPL": np.linspace(0,1,count)
+              "Year": [1950]*count,
+              "Species_name": ["Bosmina liederi"]*count,
+              "AvgOfOrgPerL": np.linspace(0,1,count)
          })
-         assert np.isclose(avg_composition(data),["Bosmina liederi", 0.5])
+         
+         result = avg_composition(data)
+         assert result.loc[0, "Species_name"] == "Bosmina liederi"
+         assert np.isclose(result.loc[0, "AvgOfOrgPerL"], 0.5)
 
     # run the test for a large number of iterations
     for count in range(10, 1000, 10):
