@@ -1,13 +1,11 @@
 """
-This function caluclates zooplankton species compositons and plotsspecies composition (y-axis) across time (x-axis).
+This function caluclates zooplankton species compositons and plots species composition (y-axis) across time (x-axis).
+It will calculate the yearly % of population of each zooplankton species based on the dataset imported,
+then constructs a time series that is plotted showing zooplankton population composition over time.
     
-    This will calculate the yearly % of population of each zooplankton species,
-    then constructs a time series that is plotted showing zooplankton population
-    composition over time.
+    Inputs: zoo_df, year_start, year_end, 
+    Year, datetime, species_name, AvgOfOrgPerL
     
-    Inputs: zoo_df, zooplankton species data, species_name,
-            agg, aggregation function (mean, median, or max)
-            lifestage, optional zooplankton filter
     Outputs: plot, species_composition
 """
 
@@ -37,28 +35,28 @@ def pop_comp_plot(
     df["datetime"] = pd.to_datetime(df["datetime"], errors="coerce")
 
     #Check that year range is valid
+    #the year_start must be before the year_end
     if year_start >= year_end:
         raise ValueError ("Invalid year range. year_start must be less than year_end")
 
+    #year_start and year_end must be within the data range
     if year_start < df["Year"].min() or year_end > df["Year"].max():
         raise ValueError("Invalid year range. Requested year range is outside the available data.")
 
     df = df[(df["Year"] >= year_start) & (df["Year"] <= year_end)] # filter by year_start and year_end for range
 
     species_data = df.groupby(["datetime", "Species"])["AvgOfOrgPerL"].sum() #sum like species on same day
-    species_wide = species_data.unstack(fill_value=0) #convert to wide format
+    species_wide = species_data.unstack(fill_value=0) #convert format so columns are date and species
 
-    species_composition = species_wide.div(
-        species_wide.sum(axis=1), axis=0
-    ) * 100.   #calculate abundance as a %
+    species_composition = species_wide.div(species_wide.sum(axis=1), axis=0) * 100.   #calculate abundance as a %
 
     species_composition = species_composition.sort_index() #Sort dates chronologically
 
     # Plot
     fig, ax = plt.subplots(figsize=(14, 7))
 
-    # Define a colour family for each genus
-    genus_colours = {
+    # Define a color family for each genus
+    genus_colors = {
         "Bosmina": "Blues",
         "Daphnia": "Greens",
         "Diaphanosoma": "Oranges",
@@ -66,27 +64,27 @@ def pop_comp_plot(
         "Ceriodaphnia": "Purples"
     }
 
-    # Create a colour for each species
-    species_colours = {}
+    # Create a color for each species
+    species_colors = {}
 
-    for genus, colourmap in genus_colours.items():
+    for genus, colormap in genus_colors.items():
         # Find all species belonging to this genus
         genus_species = [
             s for s in species_composition.columns
             if s.startswith(genus + " ")
         ]
 
-        # Generate different shades within the colour family
-        shades = plt.colormaps[colourmap](
+        # Generate different shades within the color family
+        shades = plt.colormaps[colormap](
             np.linspace(0.4, 0.85, len(genus_species))
         )
 
         for species, colour in zip(genus_species, shades):
-            species_colours[species] = colour
+            species_colors[species] = color
 
     # Put colours in the same order as the columns in your graph
     colors = [
-        species_colours.get(s, "grey")
+        species_colors.get(s, "grey")
         for s in species_composition.columns
     ]
 
