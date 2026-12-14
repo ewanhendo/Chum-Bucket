@@ -1,4 +1,3 @@
-
 # avg_density(zoo_df, start_year, end_year, species_name)
 #   function that creates a table with the average densities for Zooplankton species 
 #   over a desired time range
