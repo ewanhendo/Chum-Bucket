@@ -2,10 +2,12 @@
 Tests for function that calculates average species 
 densities over a desired time range
 """
-import pytest
 import numpy as np
 import pandas as pd
-from chumbucket.avg_density import avg_density 
+import pytest
+
+from chumbucket.avg_density import avg_density
+
 
 # creating a dummy dataset for the tests below
 def dummy_plankton_df() -> pd.DataFrame:

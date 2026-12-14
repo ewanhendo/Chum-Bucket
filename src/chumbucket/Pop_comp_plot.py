@@ -13,8 +13,9 @@ This function caluclates zooplankton species compositons and plotsspecies compos
 
 # imports
 import matplotlib.pyplot as plt
-import pandas as pd
 import numpy as np
+import pandas as pd
+
 
 def pop_comp_plot(
     zoo_df: pd.DataFrame,
@@ -37,7 +38,7 @@ def pop_comp_plot(
 
     #Check that year range is valid
     if year_start >= year_end:
-        raise ValueError (f"Invalid year range. year_start must be less than year_end")
+        raise ValueError ("Invalid year range. year_start must be less than year_end")
 
     if year_start > df["Year"].max() or year_end < df["Year"].min():
         raise ValueError("Invalid year range. Requested year range is outside the available data.")

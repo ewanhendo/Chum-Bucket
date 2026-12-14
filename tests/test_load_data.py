@@ -1,12 +1,12 @@
 # test out the data loading functions
 
 # imports
-from io import BytesIO
 import pandas as pd
 import pytest
 
 # import specifically where i have the load_data functions
-import chumbucket.load_data as loader  
+import chumbucket.load_data as loader
+
 
 # this way we can grab all the loading functions at once
 @pytest.mark.parametrize(

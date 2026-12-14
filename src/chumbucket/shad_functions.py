@@ -126,7 +126,7 @@ def plot_species_vs_shad(
     q3s = shad_sorted["Q3"].to_numpy(dtype=float)
     highs = shad_sorted["Upper whisker"].to_numpy(dtype=float)
 
-    whisker_lines = ax_shad.vlines(years, lows, highs, color=shad_stem_color, linewidth=1.4, zorder=2)
+    ax_shad.vlines(years, lows, highs, color=shad_stem_color, linewidth=1.4, zorder=2)
     iqr_bars = ax_shad.vlines(
         years,
         q1s,

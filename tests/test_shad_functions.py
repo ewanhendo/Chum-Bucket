@@ -4,9 +4,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pytest # run pytest -v to see results from all testing functions
+import pytest  # run pytest -v to see results from all testing functions
 
 from chumbucket.shad_functions import plot_species_vs_shad
+
 
 # first, need some dummy data to test out our functions with
 # this is dummy zooplankton data

@@ -4,7 +4,7 @@
 
 # imports
 import pandas as pd
-import numpy as np
+
 
 def avg_density(
     zoo_df: pd.DataFrame | None = None,

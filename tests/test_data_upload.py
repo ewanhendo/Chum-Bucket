@@ -17,10 +17,10 @@
 
 #key imports 
 import pandas as pd
-import numpy as np
 import pytest
 
 from chumbucket import load_user_data
+
 #note: the uploaded data set is denoted as data and the function in question is named load_user_data
 
 #this test confirms that the uploaded data set is a pandas style data frame
@@ -46,7 +46,6 @@ def test_file_type():
     
     with pytest.raises(ValueError, match= "file upload improper format: please upload .csv"):
         load_user_data("example_data_set.txt")
-    return 
 
 # this test confirms that the function selected only one data variable to compare against the foundational data set
 def test_data_selection():
@@ -63,7 +62,6 @@ def test_data_selection():
     assert isinstance(result, pd.DataFrame)
     assert result.shape[1] == 3
     assert list(result.columns) == expected_columns
-    return 
 
 #this test confirms that the total number of rows of data from a user data set matches the number of rows in the transformed df
 def test_row_count_preservation():
@@ -79,4 +77,3 @@ def test_row_count_preservation():
     output = load_user_data(input_user_data)
 
     assert len(output) == rows_input
-    return

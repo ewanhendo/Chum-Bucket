@@ -2,6 +2,7 @@
 
 # imports
 from importlib.resources import files
+
 import pandas as pd
 
 # find where the data is
@@ -11,7 +12,10 @@ DATA_PKG = files("chumbucket") / "data"
 def load_cladocerans() -> pd.DataFrame:
     """load zooplankton data"""
     with (DATA_PKG / "cladocerans.csv").open("rb") as f:
-        return pd.read_csv(f)
+        df = pd.read_csv(f)
+    df['datetime'] = pd.to_datetime(df['Date'], format='%Y-%m-%d')
+    # note to self to add extra features and remove them from my plotting function
+    return df
 
 def load_shad_pop() -> pd.DataFrame:
     """load shad population (usgs, wdfw)"""
