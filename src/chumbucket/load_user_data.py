@@ -1,5 +1,6 @@
 user_data_lookup = {
     'datetime': ['date', 'datetime', 'dt', 'Date', 'DATE'],
+    'time': ['time', 'TIME', 'timestamp', 'time of day'],
     'Station': ['station_id', 'station', 'location', 'site', 'station_ID', 'STATION_ID', 'station id', 'Station', 'station'],
     'Population Count': '(i?)count|cnt', #select for any coloumn name containing count or cnt, not case sensitive (i?)
     'Dissolved Oxygen': ['DO (mg/l)', 'dissolved oxygen (mg/l)', 'DO', 'dissolved_oxygen', 'dissolved_oxygen_mg/l', 'do', 'dissolved_oxygen_mgl'],
@@ -34,5 +35,16 @@ def upload_user_data(df):
             remap_column_names[col] = recognized_name # remap df cols with recognized names 
 
     df_mapped = df.rename(columns=remap_column_names)[list(dict.fromkeys(remap_column_names.values()))] # remap all accepted col names in dict order 
+
+     # add a feature to combine date and time columns into one value
+    if 'date' in df_mapped.columns and 'time' in df_mapped.columns:
+        df_mapped['date'] = pd.to_datetime(
+            df_mapped['date'].astype(str) + ' ' + df_mapped['time'].astype(str),
+            format='%m/%d/%Y %H:%M', errors='coerce') # if a file has both a date and time column of strings, combine the two into one with the following format
+       
+        df_mapped = df_mapped.drop(columns='time') # drop time column in returned df_mapped
+
+    elif 'date' in df_mapped.columns: # if file only had date column, convert to datetime
+        df_mapped['date'] = pd.to_datetime(df_mapped['date'], errors='coerce')
     
     return (df_mapped)
