@@ -79,10 +79,10 @@ def pop_comp_plot(
             np.linspace(0.4, 0.85, len(genus_species))
         )
 
-        for species, colour in zip(genus_species, shades):
+        for species, color in zip(genus_species, shades):
             species_colors[species] = color
 
-    # Put colours in the same order as the columns in your graph
+    # Put colors in the same order as the columns in your graph
     colors = [
         species_colors.get(s, "grey")
         for s in species_composition.columns
