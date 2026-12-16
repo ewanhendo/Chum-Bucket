@@ -93,10 +93,23 @@ def test_calculation_test(test_zoo):
     """
     author: ewanhendo
     reviewer: lucyhege
-    category: pattern
+    category: one-shot
     justification: make sure the caculation of composition is correct. Using dummy data, we check to makes sure the composition calculation
     matches what we would expect
     """
     fig, ax, composition = pop_comp_plot(test_zoo, 2000, 2001)
     assert np.isclose(composition["Bosmina longirostris"].iloc[0], 33.3, atol=0.05) #check that composition value calculated at 2000 is close to expected
+    plt.close(fig)
+
+def test_comp_equal_100(test_zoo):
+    """
+    author: ewanhendo
+    reviewer: lucyhege
+    category: pattern
+    justification: make sure the sum compositions always equals a total of 100%. Using dummy data, sum the composition of all of the species
+    verify is equals 100.
+    """
+    fig, axes, composition = pop_comp_plot(test_zoo, 2000, 2002)
+    comp_totals = composition.sum(axis=1)
+    assert np.allclose(comp_totals, 100, atol=0.05)
     plt.close(fig)
