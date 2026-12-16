@@ -1,15 +1,3 @@
-#format 
-#```python
-#def some_smoke_test(arg1: int):
-"""
-    author: ianqs
-    reviewer: eleftasia
-    category: smoke test
-"""
-#    return arg1 + 1
-#...
-#```
-
 # Lucy tests for data transformation for compatibility with plotting functions
 # this function will take a personal dataset and manipulate it to reflect that of the foundational shad and algal dataset
 # these manipulations will include proper date and time formatting, column mirroring, conversion of NAN values for processing,
@@ -23,7 +11,7 @@ import pytest
 from chumbucket import load_user_data
 #note: the uploaded data set is denoted as data and the function in question is named load_user_data
 
-#this test confirms that the uploaded data set is a pandas style data frame
+#this test confirms that the uploaded data is transformed to a df
 def test_load_user_data():
     """
     objective: confirm that function returns df from uploaded dataset
@@ -31,9 +19,10 @@ def test_load_user_data():
     reviewer: ewanhendo
     category: smoke test 
     """
-    load_user_data()
 
-    return (pd.DataFrame)
+    result = load_user_data("example_data_set.csv")
+    assert isinstance(result, pd.DataFrame)
+
 
 #this test confirms that dataset for upload is in the proper file type to be processed using the function load_user_data
 def test_file_type():
@@ -48,22 +37,19 @@ def test_file_type():
         load_user_data("example_data_set.txt")
     return 
 
-# this test confirms that the function selected only one data variable to compare against the foundational data set
-def test_data_selection():
-    """
-    objective: limit selection of added parameters to keep feed to plotting function streamlined
-    author: lucyhege
-    reviewer: ewanhendo
-    category: one-shot test
-    """
-    expected_columns = ["date", "station_ID", "dissolved_oxygen_mgl"] 
+# test proper conversion to datetime format 
+def test_datetime():
+     """
+     objective: confirm that datetime column is in datetime format
+     author: lucyhege
+     category: one-shot test
+     """
 
-    result = convert_user_data("example_data_set.csv")
+    result = load_user_data("example_data_set.csv")
 
-    assert isinstance(result, pd.DataFrame)
-    assert result.shape[1] == 3
-    assert list(result.columns) == expected_columns
-    return 
+    assert pd.api.types.is_datetime64_any_dtype(result['datetime']) # check that the datetime column is in a relevant pandas datetime format
+    assert result['datetime'].notna().all() # check that each datetime row has a datetime value (includes NaT values)
+    assert 'time' not in result.columns # check that 'time' column was properly dropped by function
 
 #this test confirms that the total number of rows of data from a user data set matches the number of rows in the transformed df
 def test_row_count_preservation():
@@ -71,7 +57,7 @@ def test_row_count_preservation():
         objective: make sure that data points were preserved during transformation, no data should have been deleted only tranformed into nans
         author: lucyhege
         reviewer: ewanhendo
-        category: one-shot test
+        category: pattern test
         """
     input_user_data = "example_data_set.csv"
 
