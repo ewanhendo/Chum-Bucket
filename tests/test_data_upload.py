@@ -55,7 +55,7 @@ def test_row_count_preservation():
         objective: make sure that data points were preserved during transformation, no data should have been deleted only tranformed into nans
         author: lucyhege
         reviewer: ewanhendo
-        category: one-shot test
+        category: pattern test
         """
     input_user_data = "example_data_set.csv"
 
