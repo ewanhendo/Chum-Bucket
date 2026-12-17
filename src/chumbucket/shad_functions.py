@@ -1,4 +1,4 @@
-# shad functions 
+# shad functions
 # functions that deal with the addition of shad data, both the shad/net CPUE data from Muckleshoot
 # and the population estimates from USGS and WDFW
 
@@ -39,20 +39,20 @@ def plot_species_vs_shad(
     Returns:
         tuple[plt.Figure, tuple[plt.Axes, plt.Axes]]: A tuple containing the primary
         figure and a secondary nested tuple of the dual-scaled axes (ax_zoo, ax_shad).
-    
+
     Raises:
         ValueError: If 'zoo_df' or 'shad_ms_df' are missing required columns.
         ValueError: If an unsupported 'agg' function string is passed.
         ValueError: If the filtered 'zoo_df' yields an empty dataset.
     """
 
-    # first, double check that our zooplankton function has the required 
+    # first, double check that our zooplankton function has the required
     required_zoo = {"Year", "Species_name", "AvgOfOrgPerL"}
     missing_zoo = required_zoo - set(zoo_df.columns)
     if missing_zoo:
         raise ValueError(f"zoo_df missing required columns: {sorted(missing_zoo)}")
 
-    # also need to have enough in the shad dataset to plot 
+    # also need to have enough in the shad dataset to plot
     required_shad = {"Year", "Lower whisker", "Q1", "Median", "Q3", "Upper whisker"}
     missing_shad = required_shad - set(shad_ms_df.columns)
     if missing_shad:
