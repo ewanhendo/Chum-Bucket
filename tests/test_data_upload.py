@@ -1,14 +1,14 @@
-# Lucy tests for data transformation for compatibility with plotting functions
+# tests for data transformation for compatibility with plotting functions
 # this function will take a personal dataset and manipulate it to reflect that of the foundational shad and algal dataset
 # these manipulations will include proper date and time formatting, column mirroring, conversion of NAN values for processing,
 # and conversion of value type for processing
 
 #key imports 
 import pandas as pd
-import numpy as np
 import pytest
 
 from chumbucket import load_user_data
+
 #note: the uploaded data set is denoted as data and the function in question is named load_user_data
 
 #this test confirms that the uploaded data is transformed to a df
@@ -23,7 +23,6 @@ def test_load_user_data():
     result = load_user_data("example_data_set.csv")
     assert isinstance(result, pd.DataFrame)
 
-
 #this test confirms that dataset for upload is in the proper file type to be processed using the function load_user_data
 def test_file_type():
     """
@@ -35,7 +34,6 @@ def test_file_type():
     
     with pytest.raises(ValueError, match= "file upload improper format: please upload .csv"):
         load_user_data("example_data_set.txt")
-    return 
 
 # test proper conversion to datetime format 
 def test_datetime():
@@ -65,4 +63,3 @@ def test_row_count_preservation():
     output = load_user_data(input_user_data)
 
     assert len(output) == rows_input
-    return

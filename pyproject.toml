@@ -25,6 +25,9 @@ classifiers = [
 "Operating System :: OS Independent",
 ]
 
+[tool.setuptools.package-data]
+chumbucket = ["data/*.csv"]
+
 # Optional upgrades beyond the default ruff rules
 # [tool.ruff.lint]
 # select = [
