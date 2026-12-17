@@ -7,7 +7,7 @@
 import pandas as pd
 import pytest
 
-from chumbucket import load_user_data
+from chumbucket.load_user_data import load_user_data
 
 #note: the uploaded data set is denoted as data and the function in question is named load_user_data
 
@@ -20,7 +20,7 @@ def test_load_user_data():
     category: smoke test 
     """
 
-    result = load_user_data("example_data_set.csv")
+    result = load_user_data('src/chumbucket/example_user_data/example_data_set.csv')
     assert isinstance(result, pd.DataFrame)
 
 #this test confirms that dataset for upload is in the proper file type to be processed using the function load_user_data
@@ -33,17 +33,17 @@ def test_file_type():
     """
     
     with pytest.raises(ValueError, match= "file upload improper format: please upload .csv"):
-        load_user_data("example_data_set.txt")
+        load_user_data('src/chumbucket/example_user_data/example_data_set.txt')
 
 # test proper conversion to datetime format 
 def test_datetime():
-     """
-     objective: confirm that datetime column is in datetime format
-     author: lucyhege
-     category: one-shot test
-     """
+    """
+    objective: confirm that datetime column is in datetime format
+    author: lucyhege
+    category: one-shot test
+    """
 
-    result = load_user_data("example_data_set.csv")
+    result = load_user_data('src/chumbucket/example_user_data/example_data_set.csv')
 
     assert pd.api.types.is_datetime64_any_dtype(result['datetime']) # check that the datetime column is in a relevant pandas datetime format
     assert result['datetime'].notna().all() # check that each datetime row has a datetime value (includes NaT values)
@@ -55,9 +55,9 @@ def test_row_count_preservation():
         objective: make sure that data points were preserved during transformation, no data should have been deleted only tranformed into nans
         author: lucyhege
         reviewer: ewanhendo
-        category: one-shot test
-        """
-    input_user_data = "example_data_set.csv"
+        category: pattern test
+    """
+    input_user_data = 'src/chumbucket/example_user_data/example_data_set.csv'
 
     rows_input = len(pd.read_csv(input_user_data))
     output = load_user_data(input_user_data)
