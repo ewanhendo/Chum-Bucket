@@ -14,23 +14,27 @@ user_data_lookup = {
 accepted_nans = {'nan', 'Nan','NaN', 'NAN', '-999', '-', '', 'M', 'N/A', 'n/a', 'm'}
 
 import pandas as pd
-import pathlib
 
-def load_user_data(filepath):
-    filepath = 'Chum-Bucket/src/chumbucket/example_user_data' #will change according to location of desired dataset for upload
-    user_data = 'example_user_data.csv'
+def load_user_data(user_data = 'Chum-Bucket/src/chumbucket/example_user_data/example_user_data.csv'): # user_data variable will change according to location of desired dataset for upload
+    """
+    Transforms user provided data set (.csv) to dataframe with common stucture with foundational data sets. This ultimately allows user data to be passed to package plotting functions
 
-    df=pd.read_csv((pathlib.Path(filepath) / user_data), na_values=accepted_nans) # load user file path and file name, trasnforming nans to 'NaN'
+    Args:
+    
+    """
+
+
+    import pandas as pd
+    
+    df = pd.read_csv((user_data), na_values=accepted_nans) # load user file path and file name, trasnforming nans to 'NaN'
 
     remap_column_names = {}
     for recognized_name, accepted in user_data_lookup.items():
         # check if any column contains count, filter to it and rename it?
         if isinstance(accepted, str): # if the lookup tabe is a string, not a list like others (this only happens for count)
             match = df.filter(regex=accepted).columns # anything that contains count|cnt are accepted
-
         else: # every thing else in the lookup table is accepted
             match = [c for c in df.columns if c in accepted] # for each column in the dataframe, if its in accepted, put it in matches
-
         for col in match:
             remap_column_names[col] = recognized_name # remap df cols with recognized names 
 
@@ -45,13 +49,12 @@ def load_user_data(filepath):
 
      # add a feature to combine date and time columns into one value
     if 'datetime' in df_mapped.columns and 'time' in df_mapped.columns:
-        df_mapped['date'] = pd.to_datetime(
-            df_mapped['date'].astype(str) + ' ' + df_mapped['time'].astype(str),
+        df_mapped['datetime'] = pd.to_datetime(
+            df_mapped['datetime'].astype(str) + ' ' + df_mapped['time'].astype(str),
             format='%m/%d/%Y %H:%M', errors='coerce') # if a file has both a date and time column of strings, combine the two into one with the following format
-       
         df_mapped = df_mapped.drop(columns='time') # drop time column in returned df_mapped
 
     elif 'datetime' in df_mapped.columns: # if file only had date column, convert to datetime
-        df_mapped['date'] = pd.to_datetime(df_mapped['date'], errors='coerce')
+        df_mapped['datetime'] = pd.to_datetime(df_mapped['datetime'], errors='coerce')
     
     return (df_mapped)
