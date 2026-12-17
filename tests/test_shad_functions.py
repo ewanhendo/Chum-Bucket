@@ -14,48 +14,54 @@ from chumbucket.shad_functions import plot_species_vs_shad
 @pytest.fixture
 def valid_zoo_df() -> pd.DataFrame:
     """3 samples per year over 6 years (2010-2021) with all required columns
-    
+
     Data is right-skewed for ease of testing later on"""
     years = list(range(2010, 2022))
     rows = []
     for i, y in enumerate(years):
-        base = 0.5 + 0.25 * i # right skewed
+        base = 0.5 + 0.25 * i  # right skewed
         samples = [
             (f"{y}-05-15", base),
-            (f"{y}-07-15", base + 0.2), # change in population within a year
+            (f"{y}-07-15", base + 0.2),  # change in population within a year
             (f"{y}-09-15", base + 2.0),
         ]
         for date_str, density in samples:
-            rows.append({
-                "Year": y,
-                "Date": pd.to_datetime(date_str),
-                "Species_name": "Bosmina liederi",
-                "Lifestage": "Total females (mature + immature)",
-                "AvgOfOrgPerL": density,
-            })
+            rows.append(
+                {
+                    "Year": y,
+                    "Date": pd.to_datetime(date_str),
+                    "Species_name": "Bosmina liederi",
+                    "Lifestage": "Total females (mature + immature)",
+                    "AvgOfOrgPerL": density,
+                }
+            )
 
     df = pd.DataFrame(rows)
     df["Year"] = df["Year"].astype("int64")
     return df
 
+
 # next, dummy shad data, with all the required information for the boxplot
 @pytest.fixture
 def valid_shad_df() -> pd.DataFrame:
     years = list(range(2015, 2022))
-    return pd.DataFrame({
-        # just kinda random
-        "Year": pd.Series(years, dtype="int64"),
-        "Lower whisker": [1.0, 2.0, 1.5, 3.0, 2.5, 4.0, 3.5],
-        "Q1": [3.0, 4.0, 3.5, 5.0, 4.5, 6.0, 5.5],
-        "Median": [5.0, 6.0, 5.5, 7.0, 6.5, 8.0, 7.5],
-        "Q3": [7.0, 8.0, 7.5, 9.0, 8.5, 10.0, 9.5],
-        "Upper whisker": [9.0, 10.0, 9.5, 11.0, 10.5, 12.0, 11.5],
-    })
+    return pd.DataFrame(
+        {
+            # just kinda random
+            "Year": pd.Series(years, dtype="int64"),
+            "Lower whisker": [1.0, 2.0, 1.5, 3.0, 2.5, 4.0, 3.5],
+            "Q1": [3.0, 4.0, 3.5, 5.0, 4.5, 6.0, 5.5],
+            "Median": [5.0, 6.0, 5.5, 7.0, 6.5, 8.0, 7.5],
+            "Q3": [7.0, 8.0, 7.5, 9.0, 8.5, 10.0, 9.5],
+            "Upper whisker": [9.0, 10.0, 9.5, 11.0, 10.5, 12.0, 11.5],
+        }
+    )
 
 
 # now we can get into the testing!
 
-# first, smoke test: 
+
+# first, smoke test:
 def test_smoke_requires_pandas_dataframes(valid_zoo_df, valid_shad_df):
     """
     author: katie-hippe
@@ -73,6 +79,7 @@ def test_smoke_requires_pandas_dataframes(valid_zoo_df, valid_shad_df):
     assert isinstance(fig, plt.Figure)
     assert len(axes) == 2
     plt.close(fig)
+
 
 # one shot test: this makes sure the data is formatted correctly
 def test_one_shot_exact_zoo_mean_and_years(valid_zoo_df, valid_shad_df):
@@ -99,14 +106,15 @@ def test_one_shot_exact_zoo_mean_and_years(valid_zoo_df, valid_shad_df):
     np.testing.assert_allclose(line.get_ydata(), expected_means)
     plt.close(fig)
 
-# now, edge test, making sure this ends in an error 
-# if the user puts in an invalid species name 
+
+# now, edge test, making sure this ends in an error
+# if the user puts in an invalid species name
 def test_edge_invalid_species_name(valid_zoo_df, valid_shad_df):
     """
-        author: katie-hippe
-        reviewer: ipentony
-        category: edge test
-        """
+    author: katie-hippe
+    reviewer: ipentony
+    category: edge test
+    """
 
     with pytest.raises(
         ValueError,
@@ -118,8 +126,9 @@ def test_edge_invalid_species_name(valid_zoo_df, valid_shad_df):
             species_name="fake species",
         )
 
+
 # now, a pattern test! this makes sure that if we call different aggregation functions,
-# they return in the right order 
+# they return in the right order
 def test_pattern_agg_ordering(valid_zoo_df, valid_shad_df):
     """
     author: katie-hippe

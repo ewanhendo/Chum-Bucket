@@ -2,9 +2,10 @@ name: chumbucket
 channels:
 - conda-forge
 dependencies:
+- python>=3.10
 - matplotlib
 - numpy>=1.2
+- pandas
 - pytest
 - pytest-cov
 - ruff
-- pandas
