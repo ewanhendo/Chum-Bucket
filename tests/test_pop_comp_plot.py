@@ -4,6 +4,7 @@ Tests for the plotting of plankton popuplation composition function
 import pytest
 import numpy as np
 import matplotlib as plt
+import pandas as pd
 
 #import plot population composition funtion
 from chumbucket import pop_comp_plot
@@ -50,7 +51,7 @@ def test_correct_year_and_comp(zoo_df):
     """
     #define what we expect to see as a result
     expected_years = np.arrange [2000, 2001, 2002] 
-    expected_composition= np.Dataframe ["Bosmina longirostris": [33.3, 37.5, 40.0]
+    expected_composition= np.Dataframe ["Bosmina longirostris": [33.3, 37.5, 40.0]]
 
     #run function with dummy data
     fig, axes, composition = pop_comp_plot(test_zoo, 2000, 2002)
@@ -67,7 +68,7 @@ def test_start_after_end(test_zoo):
     category: edge test
     justification: Make sure year range is valid. Return error if year_start is after the year_end.
     """
-     with pytest.raises(
+    with pytest.raises(
         ValueError,
         match="Invalid year range. year_start must be less than year_end",
     ):
@@ -80,7 +81,7 @@ def test_outside_data_range(test_zoo):
     category: edge test
     justification: Make sure year range is valid. Return error if year_start or year_end are beyond the range of dataset.
     """
-     with pytest.raises(
+    with pytest.raises(
         ValueError,
         match="Invalid year range. Requested year range is outside the available data.",
     ):
@@ -95,5 +96,5 @@ def test_calculation_test(zoo_df):
     matches what we would expect
     """
     fig, ax, composition = pop_comp_function(test_zoo, 2000, 2001)
-         assert np.isclose(composition["Bosmina longirostris"].iloc[0], 33.3) #check that composition value calculated at 2000 is close to expected
+    assert np.isclose(composition["Bosmina longirostris"].iloc[0], 33.3) #check that composition value calculated at 2000 is close to expected
     plt.close(fig)
