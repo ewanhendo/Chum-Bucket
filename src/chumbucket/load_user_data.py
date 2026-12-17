@@ -17,9 +17,19 @@ import pandas as pd
 
 def load_user_data(user_data = 'Chum-Bucket/src/chumbucket/example_user_data/example_user_data.csv'): # user_data variable will change according to location of desired dataset for upload
     """
-    Transforms user provided data set (.csv) to dataframe with common stucture with foundational data sets. This ultimately allows user data to be passed to package plotting functions
+    Transforms user provided data set (.csv) to dataframe with common stucture with foundational data sets. Drops unrecognized column names to streamline cooperation with plotting functions. In the event of individual 'date' and 'time' columns, the function combines 'date' and 'time' columns into a single 'datetime' column for uniformity and ease of selecting study periods within plotting functions. Functions converts accepted nan types to pandas recongized nan values for proper handling and conversion when plotting. Create known and uniform column names to accessibily call specific varaibles wihtin the package and plotting fucntions. This function ultimately allows user data to be passed to package plotting functions for comparision to the foundational datasets.
 
     Args:
+    user_data (.csv): user provided data set, must be input at .csv type file
+    user_data_lookup (dict): dictionary of accepted parameters with every form of accepted parameter input style type. Provided by package, no changed necessary, if parameter is not represented in the user_data_lookup dict it will be dropped from the dataframe
+    accepted_nans (set): list of accepted ways to represent nans within uploaded dataset
+
+    Returns: 
+    df_mapped (pd.DataFrame): pandas type dataframe with accepted parameters transitioned to uniform coloumn names. Maximum of 9 columns will be output as described in user_data_lookup.
+
+    Raises:
+    ValueError: If the input file type is not a .csv type file
+    ValueError: If the input user dataset does not have a recongized 'date' or 'time' column paired with a recognized parameter column. If the user dataset does not contain the accepted parameters as defined by user_data_lookup, no df can be output
     
     """
 
