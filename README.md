@@ -21,7 +21,7 @@ Izzy Pentony, University of Washington, QERM, email: ipentony@uw.edu\
 contribution: Designed, built, and wrote tests for the avg_density function, and wrote its associated component.
 
 Lucy Hegenderfer, University of Washington, CEE, email: lucyh26@uw.edu\
-contribution:
+contribution: Designed, built, and wrote tests for the load_user_data function, and wrote its associated component. Created example_user_data documents for practical implementation of uploaded data set.
 
 ## Use of Generative AI:
 AI was used to assist in the coding of this project. Primarily this was for task such as bug fixes and syntax formatting. AI guided code build of load_user_data function, for example, in which the inputs, outputs, and goal of the function was provided in the prompt, requesting the chatbot provide a list of steps to build the function. Then google, Stack Overflow, and course curriculum were leveraged (by a human!) to build the code, and after AI helped with formatting and debugging. All creative originality, components, and written text in the repo is human generated!
