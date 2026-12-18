@@ -18,7 +18,7 @@ Katie Hippe, University of Washington, QERM, email: kahippe@uw.edu\
 contribution:
 
 Izzy Pentony, University of Washington, QERM, email: ipentony@uw.edu\
-contribution:
+contribution: Designed, built, and wrote tests for the avg_density function, and wrote its associated component.
 
 Lucy Hegenderfer, University of Washington, CEE, email: lucyh26@uw.edu\
 contribution:
