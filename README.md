@@ -12,7 +12,7 @@ The simplest way to use this package is to use the provided data set from Lake W
 
 ## Contributers: 
 Ewan Henderson, University of Washington, QERM, email: ewanh@uw.edu\
-contribution:
+contribution: Designed, built, and wrote tests for the pop_comp_plot function, and wrote its associated component.
 
 Katie Hippe, University of Washington, QERM, email: kahippe@uw.edu\
 contribution:
