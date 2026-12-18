@@ -1,5 +1,5 @@
 # avg_density(zoo_df, start_year, end_year, species_name)
-#   function that creates a table with the average densities for Zooplankton species 
+#   function that creates a table with the average densities for Zooplankton species
 #   over a desired time range
 
 # imports
@@ -10,7 +10,7 @@ def avg_density(
     zoo_df: pd.DataFrame | None = None,
     year_start: int | None = None,
     year_end: int | None = None,
-    species: str | list[str] | None = None, 
+    species: str | list[str] | None = None,
 ) -> pd.DataFrame:
     """
     Calculates average species densities over a desired time range
@@ -19,7 +19,7 @@ def avg_density(
     A time range can be specified with a start year and an end year, and the function
     will calculate the mean AvgOfOrgPerL for each species in that given time range.
     If no time range is specified then the function will calculate the mean for each species
-    over the entire time frame of the dataset. 
+    over the entire time frame of the dataset.
     Certain species can be specified, and the function will calculate the mean AvgOfOrgPerL
     for only those species.
     If no list of species is given then the function will calculate the mean for
@@ -33,12 +33,12 @@ def avg_density(
 
     Returns:
     pd.DataFrame: A dataframe (table) with two columns: Species_name and AvgofOrgPerL.
-    Species_name entries are all of the species specified by the input species list, 
+    Species_name entries are all of the species specified by the input species list,
     or all of the species in the dataset if no species are inputted.
     AvgofOrgPerL entries are the mean AvgofOrgPerL values for each species in the table
-    over the time range inputted, or over the entire time range of the dataset if no 
+    over the time range inputted, or over the entire time range of the dataset if no
     time range is inputted.
-    
+
     Raises:
     ValueError: If the start year and end year of the time range are out of order.
     ValueError: If 'zoo_df' is missing required columns.
@@ -78,6 +78,3 @@ def avg_density(
 
     # calculate the mean over the time range for each species of interest
     return df.groupby("Species_name", as_index=False)["AvgOfOrgPerL"].mean()
-    
-
-

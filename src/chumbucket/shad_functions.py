@@ -1,4 +1,4 @@
-# shad functions 
+# shad functions
 # functions that deal with the addition of shad data, both the shad/net CPUE data from Muckleshoot
 # and the population estimates from USGS and WDFW
 
@@ -28,31 +28,31 @@ def plot_species_vs_shad(
     then constructs a time series overlaid with Muckleshoot shad/net CPUE data.
 
     Args:
-    zoo_df (pd.DataFrame): Zooplankton species foundational dataset.
-    shad_ms_df (pd.DataFrame): Muckleshoot CPUE data with whisker and quartile columns.
-    species_name (str): Zooplankton species of interest.
-    agg (str, optional): Aggregation function to apply ('mean', 'median', 'max').
-    Defaults to "mean".
-    lifestage (str, optional): Optional zooplankton lifecycle filter. Defaults to None.
-    ax (plt.Axes, optional): Existing axis to plot onto. Defaults to None.
+        zoo_df (pd.DataFrame): Zooplankton species foundational dataset.
+        shad_ms_df (pd.DataFrame): Muckleshoot CPUE data with whisker and quartile columns.
+        species_name (str): Zooplankton species of interest.
+        agg (str, optional): Aggregation function to apply ('mean', 'median', 'max').
+            Defaults to "mean".
+        lifestage (str, optional): Optional zooplankton lifecycle filter. Defaults to None.
+        ax (plt.Axes, optional): Existing axis to plot onto. Defaults to None.
 
     Returns:
-    tuple[plt.Figure, tuple[plt.Axes, plt.Axes]]: A tuple containing the primary
-    figure and a secondary nested tuple of the dual-scaled axes (ax_zoo, ax_shad).
-    
+        tuple[plt.Figure, tuple[plt.Axes, plt.Axes]]: A tuple containing the primary
+        figure and a secondary nested tuple of the dual-scaled axes (ax_zoo, ax_shad).
+
     Raises:
-    ValueError: If 'zoo_df' or 'shad_ms_df' are missing required columns.
-    ValueError: If an unsupported 'agg' function string is passed.
-    ValueError: If the filtered 'zoo_df' yields an empty dataset.
+        ValueError: If 'zoo_df' or 'shad_ms_df' are missing required columns.
+        ValueError: If an unsupported 'agg' function string is passed.
+        ValueError: If the filtered 'zoo_df' yields an empty dataset.
     """
 
-    # first, double check that our zooplankton function has the required 
+    # first, double check that our zooplankton function has the required
     required_zoo = {"Year", "Species_name", "AvgOfOrgPerL"}
     missing_zoo = required_zoo - set(zoo_df.columns)
     if missing_zoo:
         raise ValueError(f"zoo_df missing required columns: {sorted(missing_zoo)}")
 
-    # also need to have enough in the shad dataset to plot 
+    # also need to have enough in the shad dataset to plot
     required_shad = {"Year", "Lower whisker", "Q1", "Median", "Q3", "Upper whisker"}
     missing_shad = required_shad - set(shad_ms_df.columns)
     if missing_shad:

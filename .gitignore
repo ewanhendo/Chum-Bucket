@@ -6,6 +6,13 @@ __pycache__/
 # C extensions
 *.so
 
+# data 
+*.xlsx
+*.xlsx:Zone.Identifier
+
+# also my testing jupyter notebooks 
+*.ipynb
+
 # Distribution / packaging
 .Python
 build/
