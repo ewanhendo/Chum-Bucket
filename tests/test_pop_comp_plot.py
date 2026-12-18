@@ -136,7 +136,7 @@ def test_comp_equal_100(test_zoo):
     """
     year_ranges = [(2000, 2001),(2000, 2002),(2001, 2002)] #testing calculation with multiple ranges of data
     for start, end in year_ranges:
-        fig, ax, composition = pop_comp_plot(test_zoo, start, end)
+        fig, _ax, composition = pop_comp_plot(test_zoo, start, end)
         comp_totals = composition.sum(axis=1)
         assert np.allclose(comp_totals, 100, atol=0.05)
         plt.close(fig)
