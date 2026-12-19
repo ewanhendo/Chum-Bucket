@@ -10,12 +10,36 @@ In your preferred terminal, clone the Chum-Bucket repo using the github link or 
 ## A Simple Example:  
 The simplest way to use this package is to use the provided data set from Lake Washington. This can be found in the data folder and used to run our three main functions that produce data visualization: avg_density, pop_comp_plot, and shad_function. In each of these functions you can mess around with the time series and species of focus. If you are looking to import you own data, you can use the load_user_data function to bring in your own data set.
 
+Examples of our functions are shown below:
+
+```python
+import chumbucket
+
+# load in the foundational zooplankton dataset
+zoo_df = chumbucket.load_cladocerans()
+shad_ms_df = chumbucket.load_muckleshoot_shad()
+
+# analyze the dataset using avg_density(): 
+density = chumbucket.avg_density(zoo_df, year_start = 2000, year_end = 2020)
+
+# plot the datasets using pop_comp_plot() and plot_species_vs_shad():
+fig, ax, df = chumbucket.pop_comp_plot(zoo_df, 1950, 2025)
+plt.show()
+fig, (ax_zoo, ax_shad) = chumbucket.plot_species_vs_shad(zoo_df, shad_ms_df, species_name="Bosmina hybrid")
+plt.show()
+
+# upload your own data to compare against:
+my_data = chumbucket.load_user_data("path_to_data.csv")
+```
+
+
+
 ## Contributers: 
 Ewan Henderson, University of Washington, QERM, email: ewanh@uw.edu\
 contribution: Designed, built, and wrote tests for the pop_comp_plot function, and wrote its associated component.
 
 Katie Hippe, University of Washington, QERM, email: kahippe@uw.edu\
-contribution:
+contribution: Designed, built, and wrote tests for the plot_species_vs_shad, load_cladocerans, load_muckleshoot_shad, load_shad_pop functions, and wrote their associated component. Organized the species data within the repo from a variety of sources. 
 
 Izzy Pentony, University of Washington, QERM, email: ipentony@uw.edu\
 contribution: Designed, built, and wrote tests for the avg_density function, and wrote its associated component.
